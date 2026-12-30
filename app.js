@@ -180,7 +180,7 @@ function ask(t,p,pool,st,sp){
  if(st==='m'&&(!A.mOk||A.mOk(p))){const near=ok.filter(x=>(GR[p.id]||[]).includes(x.id)),L=[...new Set([...shuf(near).slice(0,1),...shuf(ok)])].slice(0,3);if(L.length===3)return{t,st,id:p.id,pics:1,q:A.m(p),o:pics(L),why}}
  const i=sp?A.pic(p):-1,base={t,id:p.id,...(i>=0?{img:img(p,i)}:{}),q:i>=0?A.h:A.n(named),why,a:v};
  if(st==='w'&&A.chk)return{...base,st,sub:'سؤال مباشر، اكتب الجواب',lab:ASK[t],chk:A.chk};
- const L=[...new Set(shuf(ok).map(A.v))].filter(z=>z!==v).slice(0,3);if(L.length<2)return null;
+ const L=[...new Set(shuf(ok).map(A.v))].filter(z=>z!==v).slice(0,3);if(t==='lcol'&&L.length<3)L.push(...LCO.filter(z=>z!==v&&!L.includes(z)&&!clash(LCO,LCC,v,z)).slice(0,3-L.length));if(L.length<2)return null;
  return{...base,st:'c',o:shuf([v,...L]).map(z=>({h:`<span>${tx(z)}</span>`,ok:z===v}))}}
 /* 25 stations in the proportions the instructor described */
 const PAPER=[['pic'],['pic'],['name'],['spn','w'],['spn','w'],['spn','w'],['grp','c',1],['grp','m'],['grp','w',0],['fcol','c',1],['fcol','m'],['fcol','w',0],['lcol','c'],['lcol','m'],['ltyp','c',1],['ltyp','m'],['ltyp','w',0],['tol','c',1],['tol','c',0],['tol','m'],['fam','c',1],['fam','w',0],['fam','d'],['org','c',0],['wild','m']];
@@ -194,7 +194,7 @@ function quiz(){const W=Object.keys(S.wrong).filter(i=>BY[i]);if(!W.length)cfg.w
  <h2 style="margin-top:44px">أو ركّب اختبارك</h2>
  <fieldset><legend>من أين الأسئلة؟</legend><div class="chips" id="sc"><button class="chip" data-t="0">كل الجولات</button>${D.tours.map(t=>`<button class="chip" data-t="${t.n}">الجولة ${t.name}<small class="num">${SP.filter(p=>p.t===t.n).length}</small></button>`).join('')}${W.length?`<button class="chip" data-t="w">أخطائي السابقة<small class="num">${W.length}</small></button>`:''}</div></fieldset>
  <fieldset><legend>نوع الأسئلة</legend><div class="chips" id="ty">${Object.entries(TYPES).map(([k,v])=>`<button class="chip" data-k="${k}">${v}</button>`).join('')}</div></fieldset>
- <fieldset><legend>كم سؤالًا؟</legend><div class="chips" id="n">${[10,20,30,50,73].map(n=>`<button class="chip" data-n="${n}"><span class="num">${n}</span></button>`).join('')}</div></fieldset>
+ <fieldset><legend>كم سؤالًا؟</legend><div class="chips" id="n">${[10,20,30,50,65].map(n=>`<button class="chip" data-n="${n}"><span class="num">${n}</span></button>`).join('')}</div></fieldset>
  <fieldset><legend>متى يظهر التصحيح؟</legend><div class="chips" id="fbk"><button class="chip" data-f="now">بعد كل سؤال</button><button class="chip" data-f="end">في النهاية</button></div></fieldset>
  <div class="row" style="margin-top:36px"><button class="btn p" id="go">ابدأ الاختبار</button></div></div>`,{focus:false});
  const pr=(b,v)=>b.setAttribute('aria-pressed',!!v),draw=()=>{$$('#sc .chip').forEach(b=>{const t=b.dataset.t;pr(b,t==='w'?cfg.w:cfg.w?false:t==='0'?!cfg.t.length:cfg.t.includes(+t))});$$('#ty .chip').forEach(b=>pr(b,cfg.ty.includes(b.dataset.k)));$$('#n .chip').forEach(b=>pr(b,cfg.n===+b.dataset.n));$$('#fbk .chip').forEach(b=>pr(b,cfg.fb===b.dataset.f));$('#go').innerHTML=`<span>ابدأ، ${qs(cfg.n)}</span>`;$('#go').disabled=!cfg.ty.length};
