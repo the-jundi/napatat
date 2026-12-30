@@ -98,3 +98,8 @@ footer.ft{margin-top:70px;border-top:1px solid var(--line);padding-top:18px;font
 @media(max-width:560px){.mock{gap:0;flex-direction:column}.mock img{width:100%;height:130px;min-height:0}.mock>span{padding:16px 20px 20px}.cards.sm{grid-template-columns:1fr 1fr}.rev li{flex-wrap:wrap}.rev li>div{flex:1 1 200px}.rev li>a{margin-inline-start:80px}}
 .by select{min-height:46px;border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:4px 12px;font-weight:500}
 .mock span span{text-wrap:balance}
+
+.fld.two label{margin-top:14px}.got{list-style:none;padding:0;margin:8px 0 0}.got li{line-height:1.9;margin-top:4px}.got b{color:var(--no)}.got .y b{color:var(--ok)}
+.miss .got li{display:list-item;padding:0;border:0}.miss .got b{font-size:inherit;display:inline}.eh{margin-top:26px}.eg+.mut{margin-top:12px}
+.eg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}.eg figure{margin:0}.eg img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block}.eg figcaption{font-size:16px;line-height:1.7;margin-top:6px;text-wrap:balance}
+@media(max-width:560px){.eg{gap:8px}.eg figcaption{font-size:15px}}
